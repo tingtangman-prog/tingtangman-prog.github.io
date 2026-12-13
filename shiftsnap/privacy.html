@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>シフトスナップ プライバシーポリシー</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@500;700&display=swap">
+<style>
+  :root {
+    --bg: #fbfaf7;
+    --surface: #ffffff;
+    --fg: #0f172a;
+    --muted: #52606d;
+    --line: #e2e8f0;
+    --accent: #16a34a;
+    --accent-soft: #e8f5ef;
+    --navy: #0f172a;
+    --danger: #a4332b;
+    --font-display: "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif;
+    --font-body: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", system-ui, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #14192b;
+      --surface: #1e2338;
+      --fg: #ede6d6;
+      --muted: #b7b0a0;
+      --line: #32375a;
+      --accent: #d9b968;
+      --accent-soft: #2a3047;
+      --navy: #b9c0ee;
+      --danger: #ff9a8f;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #14192b; --surface: #1e2338; --fg: #ede6d6; --muted: #b7b0a0;
+    --line: #32375a; --accent: #d9b968; --accent-soft: #2a3047; --navy: #b9c0ee; --danger: #ff9a8f;
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    background: var(--bg); color: var(--fg); font-family: var(--font-body);
+    font-size: 16px; line-height: 1.85;
+    padding-block: 40px 72px;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  main { max-width: 720px; margin: 0 auto; min-width: 0; }
+
+  header { padding-bottom: 28px; border-bottom: 1px solid var(--line); margin-bottom: 8px; }
+  .eyebrow { font-size: 13px; letter-spacing: 0.14em; color: var(--accent); font-weight: 500; margin: 0 0 8px; }
+  h1 {
+    font-family: var(--font-display); font-size: clamp(26px, 6vw, 34px); line-height: 1.4;
+    margin: 0 0 12px; color: var(--navy); text-wrap: balance;
+  }
+  .meta { font-size: 14px; color: var(--muted); margin: 0; }
+  .lead { margin: 24px 0 0; }
+
+  nav.toc { margin: 24px 0 0; padding: 16px 20px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; }
+  nav.toc p { margin: 0 0 6px; font-size: 13px; color: var(--muted); }
+  nav.toc ul { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 4px 18px; }
+  nav.toc a { font-size: 14px; color: var(--navy); text-decoration: none; border-bottom: 1px solid var(--line); }
+  nav.toc a:hover, nav.toc a:focus-visible { border-bottom-color: var(--accent); }
+
+  section { margin-top: 44px; scroll-margin-top: 16px; }
+  h2 { font-family: var(--font-display); font-size: 21px; line-height: 1.5; margin: 0 0 12px; color: var(--navy); }
+  p { margin: 0 0 14px; }
+  ul.plain { margin: 0 0 14px; padding-left: 1.3em; }
+  ul.plain li { margin-bottom: 4px; }
+
+  .table-wrap { overflow-x: auto; margin: 0 0 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+  table { border-collapse: collapse; width: 100%; min-width: 520px; font-size: 14.5px; line-height: 1.7; }
+  th, td { text-align: left; vertical-align: top; padding: 10px 14px; border-bottom: 1px solid var(--line); }
+  th { font-weight: 700; color: var(--navy); background: var(--accent-soft); white-space: nowrap; }
+  tr:last-child td { border-bottom: 0; }
+
+  .note { font-size: 14px; color: var(--muted); }
+
+  .delete-box {
+    background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--danger);
+    border-radius: 8px; padding: 20px 22px;
+  }
+  .delete-box h3 { font-size: 16px; margin: 18px 0 6px; color: var(--fg); }
+  .delete-box h3:first-of-type { margin-top: 0; }
+  .delete-box ol { margin: 0 0 14px; padding-left: 1.4em; }
+  .delete-box li { margin-bottom: 2px; }
+
+  .mail-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 8px 0 14px; }
+  .mail-addr {
+    font-family: ui-monospace, "SFMono-Regular", Consolas, monospace; font-size: 15px;
+    background: var(--accent-soft); padding: 6px 12px; border-radius: 6px; user-select: all; overflow-wrap: anywhere;
+  }
+  button.copy {
+    font: inherit; font-size: 14px; padding: 6px 14px; border-radius: 6px; border: 1px solid var(--line);
+    background: var(--surface); color: var(--navy); cursor: pointer;
+  }
+  button.copy:hover { border-color: var(--accent); }
+  button.copy:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }
+  footer p { margin: 0 0 4px; }
+
+  .back { display: inline-block; margin: 0 0 18px; font-size: 14px; color: var(--muted); text-decoration: none; border-bottom: 1px solid var(--line); }
+  .back:hover, .back:focus-visible { color: var(--navy); border-bottom-color: var(--accent); }
+</style>
+</head>
+<body>
+<main>
+<header>
+<a class="back" href="../index.html">&larr; TIGALO STUDIO</a>
+<p class="eyebrow">TIGALO STUDIO</p>
+<h1>「シフトスナップ」プライバシーポリシー</h1>
+<p class="meta">制定日 2026年9月6日</p>
+</header>
+
+<p class="lead">
+Tigalo Studio(以下「当方」)は、Androidアプリ「シフトスナップ」(以下「本アプリ」)における利用者情報の取り扱いについて、以下のとおり定めます。本アプリは、単発バイトの予定・給与をお使いの端末内だけで管理するアプリです。予定の内容やOCRで読み取った文字を外部のサーバーへ送信することはありません。外部に送信される情報は、広告表示のために使われる広告IDのみです。会員登録・ログインは不要で、氏名やメールアドレスなどの入力も求めません。本アプリをご利用いただくことで、本ポリシーの内容に同意いただいたものとします。
+</p>
+
+<nav class="toc" aria-label="目次">
+<p>目次</p>
+<ul>
+<li><a href="#collect">収集する情報</a></li>
+<li><a href="#storage">入力データの保存場所</a></li>
+<li><a href="#ads">広告の配信</a></li>
+<li><a href="#permissions">利用する権限</a></li>
+<li><a href="#third">第三者への提供</a></li>
+<li><a href="#children">お子様のプライバシー</a></li>
+<li><a href="#delete">データの削除</a></li>
+<li><a href="#change">本ポリシーの変更</a></li>
+<li><a href="#contact">お問い合わせ</a></li>
+</ul>
+</nav>
+
+<section id="collect">
+<h2>収集する情報</h2>
+<p>本アプリが外部に送信・収集する情報は、以下の1点のみです。</p>
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>情報</th><th>収集経路</th><th>利用目的</th><th>共有先</th></tr>
+</thead>
+<tbody>
+<tr><td>広告ID(Advertising ID)</td><td>Google AdMob SDK</td><td>広告の表示・効果測定</td><td>Google</td></tr>
+<tr><td>氏名・メールアドレス等の個人情報</td><td>収集していません</td><td>—</td><td>—</td></tr>
+<tr><td>バイトの予定・給与・勤務先などの入力データ</td><td>端末内にのみ保存(下記参照)</td><td>—</td><td>—</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section id="storage">
+<h2>入力データの保存場所</h2>
+<p>予定のタイトル・勤務先・時給・給与・メモなど、本アプリで入力いただく情報はすべてお使いの端末内のデータベースに保存され、当方を含む外部のサーバーへ送信されることはありません。アプリをアンインストールすると、これらのデータは端末から削除されます。</p>
+<p>本アプリは以下の機能についても、外部送信を行わない設計としています。</p>
+<ul class="plain">
+<li>OCRによる自動入力:スクリーンショットの文字認識はGoogle ML Kitにより端末上(オンデバイス)で処理され、画像や読み取り結果が外部に送信されることはありません。</li>
+<li>カレンダー連携:端末標準のカレンダーアプリを起動する仕組み(Android標準のIntent)のみを利用しており、Googleアカウントへのアクセスや、当方サーバーとの通信は発生しません。</li>
+</ul>
+</section>
+
+<section id="ads">
+<h2>広告の配信</h2>
+<p>本アプリは、Google AdMobを通じてバナー広告を表示します。広告の配信にあたり、Google社のプライバシーポリシーおよびGoogleパートナーポリシーに基づき、広告IDなどの識別子が収集される場合があります。詳細はGoogleの案内をご参照ください。</p>
+<p><a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">Googleパートナーに関するポリシー(外部サイト)</a></p>
+</section>
+
+<section id="permissions">
+<h2>利用する権限</h2>
+<ul class="plain">
+<li>通知の送信:登録した勤務予定の開始前に、リマインダー通知を送るために使用します。</li>
+<li>インターネット通信:Google AdMobによる広告の読み込みにのみ使用します。予定データの送受信には使用しません。</li>
+</ul>
+</section>
+
+<section id="third">
+<h2>第三者への提供</h2>
+<p>当方は、法令に基づく場合を除き、取得した情報を本人の同意なく第三者に提供することはありません。ただし、「収集する情報」に記載のとおり、広告配信に必要な範囲でGoogle AdMobに広告IDが共有されます。</p>
+</section>
+
+<section id="children">
+<h2>お子様のプライバシー</h2>
+<p>本アプリは、13歳未満のお子様を主な対象として設計されたものではありません。</p>
+</section>
+
+<section id="delete">
+<h2>データの削除</h2>
+<p>端末内に保存された予定・給与データを削除したい場合は、本アプリをアンインストールするか、端末の「設定」→「アプリ」→「シフトスナップ」→「ストレージ」からデータを消去してください。</p>
+</section>
+
+<section id="change">
+<h2>本ポリシーの変更</h2>
+<p>本ポリシーの内容は、法令の変更や本アプリの機能追加に伴い、予告なく変更されることがあります。重要な変更を行う場合は、本ページの更新日を改定します。</p>
+</section>
+
+<section id="contact">
+<h2>お問い合わせ</h2>
+<p>本ポリシーに関するお問い合わせは、以下の連絡先までお願いいたします。</p>
+<p>Tigalo Studio<br>Email: <a href="mailto:tingtangman@gmail.com">tingtangman@gmail.com</a></p>
+</section>
+
+<footer>
+<p>&copy; 2026 Tigalo Studio</p>
+<p>シフトスナップ プライバシーポリシー(最終更新 2026年9月6日)</p>
+</footer>
+</main>
+</body>
+</html>
