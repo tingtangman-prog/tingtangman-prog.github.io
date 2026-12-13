@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>かくれ漢字 加工した漢字データ</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@500;700&display=swap">
+<style>
+  :root {
+    --bg: #eff4f5;
+    --surface: #ffffff;
+    --fg: #14262b;
+    --muted: #4c6369;
+    --line: #c2d3d7;
+    --accent: #c4145a;
+    --accent-soft: #d5eeee;
+    --navy: #14262b;
+    --danger: #b8502a;
+    --font-display: "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif;
+    --font-body: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", system-ui, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #070d0f;
+      --surface: #121c1f;
+      --fg: #e6eff0;
+      --muted: #a3b5b9;
+      --line: #2c4046;
+      --accent: #ff5c98;
+      --accent-soft: #123538;
+      --navy: #d8fffb;
+      --danger: #ff9a8f;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #070d0f; --surface: #121c1f; --fg: #e6eff0; --muted: #a3b5b9;
+    --line: #2c4046; --accent: #ff5c98; --accent-soft: #123538; --navy: #d8fffb; --danger: #ff9a8f;
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    background: var(--bg); color: var(--fg); font-family: var(--font-body);
+    font-size: 16px; line-height: 1.85;
+    padding-block: 40px 72px;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  main { max-width: 720px; margin: 0 auto; min-width: 0; }
+
+  header { padding-bottom: 28px; border-bottom: 1px solid var(--line); margin-bottom: 8px; }
+  .eyebrow { font-size: 13px; letter-spacing: 0.14em; color: var(--accent); font-weight: 500; margin: 0 0 8px; }
+  h1 {
+    font-family: var(--font-display); font-size: clamp(26px, 6vw, 34px); line-height: 1.4;
+    margin: 0 0 12px; color: var(--navy); text-wrap: balance;
+  }
+  .meta { font-size: 14px; color: var(--muted); margin: 0; }
+  .lead { margin: 24px 0 0; }
+
+  nav.toc { margin: 24px 0 0; padding: 16px 20px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; }
+  nav.toc p { margin: 0 0 6px; font-size: 13px; color: var(--muted); }
+  nav.toc ul { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 4px 18px; }
+  nav.toc a { font-size: 14px; color: var(--navy); text-decoration: none; border-bottom: 1px solid var(--line); }
+  nav.toc a:hover, nav.toc a:focus-visible { border-bottom-color: var(--accent); }
+
+  section { margin-top: 44px; scroll-margin-top: 16px; }
+  h2 { font-family: var(--font-display); font-size: 21px; line-height: 1.5; margin: 0 0 12px; color: var(--navy); }
+  p { margin: 0 0 14px; }
+  ul.plain { margin: 0 0 14px; padding-left: 1.3em; }
+  ul.plain li { margin-bottom: 4px; }
+
+  .table-wrap { overflow-x: auto; margin: 0 0 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+  table { border-collapse: collapse; width: 100%; min-width: 520px; font-size: 14.5px; line-height: 1.7; }
+  th, td { text-align: left; vertical-align: top; padding: 10px 14px; border-bottom: 1px solid var(--line); }
+  th { font-weight: 700; color: var(--navy); background: var(--accent-soft); white-space: nowrap; }
+  tr:last-child td { border-bottom: 0; }
+
+  .note { font-size: 14px; color: var(--muted); }
+
+  .delete-box {
+    background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--danger);
+    border-radius: 8px; padding: 20px 22px;
+  }
+  .delete-box h3 { font-size: 16px; margin: 18px 0 6px; color: var(--fg); }
+  .delete-box h3:first-of-type { margin-top: 0; }
+  .delete-box ol { margin: 0 0 14px; padding-left: 1.4em; }
+  .delete-box li { margin-bottom: 2px; }
+
+  .mail-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 8px 0 14px; }
+  .mail-addr {
+    font-family: ui-monospace, "SFMono-Regular", Consolas, monospace; font-size: 15px;
+    background: var(--accent-soft); padding: 6px 12px; border-radius: 6px; user-select: all; overflow-wrap: anywhere;
+  }
+  button.copy {
+    font: inherit; font-size: 14px; padding: 6px 14px; border-radius: 6px; border: 1px solid var(--line);
+    background: var(--surface); color: var(--navy); cursor: pointer;
+  }
+  button.copy:hover { border-color: var(--accent); }
+  button.copy:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }
+  footer p { margin: 0 0 4px; }
+
+  .back { display: inline-block; margin: 0 0 18px; font-size: 14px; color: var(--muted); text-decoration: none; border-bottom: 1px solid var(--line); }
+  .back:hover, .back:focus-visible { color: var(--navy); border-bottom-color: var(--accent); }
+  section a { color: var(--accent); }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <a class="back" href="../index.html">&larr; TIGALO STUDIO</a>
+    <p class="eyebrow">TIGALO STUDIO</p>
+    <h1>「かくれ漢字」加工した漢字データ</h1>
+    <p class="meta">公開日 2026年12月13日</p>
+  </header>
+  <p class="lead">Androidアプリ「かくれ漢字」で使っている、漢字の線と答えのデータです。下の2つのデータをもとに加工したもので、どなたでも同じ条件のもとで使えます。</p>
+
+  <section>
+    <h2>ダウンロード</h2>
+    <p class="note">story.txt と daily.txt には、パズルの答えが含まれています。</p>
+    <ul class="plain">
+      <li><a href="data/story.txt" download>story.txt</a>（番街の看板 600件、約1.5MB）</li>
+      <li><a href="data/daily.txt" download>daily.txt</a>（今日の看板 414件、約1.7MB）</li>
+      <li><a href="data/logo.json" download>logo.json</a>（題字「かくれ漢字」の線）</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>もとのデータ</h2>
+    <ul class="plain">
+      <li>漢字の線：<a href="https://kanjivg.tagaini.net/">KanjiVG</a> © Ulrich Apel（<a href="https://creativecommons.org/licenses/by-sa/3.0/deed.ja">CC BY-SA 3.0</a>）</li>
+      <li>読みと画数：<a href="https://www.edrdg.org/wiki/index.php/KANJIDIC_Project">KANJIDIC2</a> © Electronic Dictionary Research and Development Group（<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ja">CC BY-SA 4.0</a>）。<a href="https://www.edrdg.org/edrdg/licence.html">EDRDGの利用条件</a>に従って使っています</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>加えた変更</h2>
+    <ul class="plain">
+      <li>KanjiVGの曲線を折れ線に直し、角と、線どうしが交わる点や触れる点で分けました</li>
+      <li>分けた線の組み合わせを別の漢字の形と比べて、中に見つかる漢字を計算で求めました</li>
+      <li>KANJIDIC2から代表的な読みを選び、画数とあわせて付けました</li>
+      <li>難しさの順に並べ、合格に必要な数を決めました</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>データの形</h2>
+    <p>story.txt と daily.txt は、1行が1つの看板です。各行はJSON形式です。</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>項目</th><th>内容</th></tr></thead>
+        <tbody>
+          <tr><td>h / y / g</td><td>看板の漢字 / 読み / 合格に必要な数</td></tr>
+          <tr><td>segs</td><td>分けた線の一覧。x, y, x, y… の順の座標で、KanjiVGの座標（109×109）を10倍した整数です</td></tr>
+          <tr><td>a</td><td>中に見つかる漢字の一覧。k は漢字、y は読み、n は画数、c は形のはっきりさ、s は使う線の番号の組み合わせです</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>使うときの条件</h2>
+    <p>このページの3つのファイルは、<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ja">クリエイティブ・コモンズ 表示-継承 4.0 国際（CC BY-SA 4.0）</a>で公開しています。使うときは、KanjiVG と KANJIDIC2（EDRDG）の名前、Tigalo Studio が加工したこと、このライセンスを示してください。改変して配るときは、同じライセンスにしてください。データは現状のまま提供し、正確さは保証しません。</p>
+  </section>
+
+  <section id="contact">
+    <h2>お問い合わせ</h2>
+    <p style="margin:0">Tigalo Studio<br>メール: tingtangman@gmail.com</p>
+  </section>
+  <footer><p>© Tigalo Studio（上の3つのファイルを除く）</p></footer>
+</main>
+</body>
+</html>
