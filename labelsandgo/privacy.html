@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Labels &amp; Go プライバシーポリシー</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@500;700&display=swap">
+<style>
+  /* Layout: single readable column, a quiet header, numbered-free sections, one highlighted deletion block. */
+  :root {
+    --bg: #f5f3ef;
+    --surface: #ffffff;
+    --fg: #221c17;
+    --muted: #6a6259;
+    --line: #ddd6cb;
+    --accent: #84611a;
+    --accent-soft: #f1e8cf;
+    --navy: #2a221e;
+    --danger: #a4332b;
+    --font-display: "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif;
+    --font-body: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", system-ui, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #110c08;
+      --surface: #1d1713;
+      --fg: #f3f2ed;
+      --muted: #a8a299;
+      --line: #3a312b;
+      --accent: #d8b260;
+      --accent-soft: #2a221e;
+      --navy: #d8b260;
+      --danger: #ff9a8f;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #110c08;
+    --surface: #1d1713;
+    --fg: #f3f2ed;
+    --muted: #a8a299;
+    --line: #3a312b;
+    --accent: #d8b260;
+    --accent-soft: #2a221e;
+    --navy: #d8b260;
+    --danger: #ff9a8f;
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.85;
+    padding-block: 40px 72px;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  main { max-width: 720px; margin: 0 auto; min-width: 0; }
+
+  header { padding-bottom: 28px; border-bottom: 1px solid var(--line); margin-bottom: 8px; }
+  .eyebrow { font-size: 13px; letter-spacing: 0.14em; color: var(--accent); font-weight: 500; margin: 0 0 8px; }
+  h1 {
+    font-family: var(--font-display);
+    font-size: clamp(26px, 6vw, 34px);
+    line-height: 1.4;
+    margin: 0 0 12px;
+    color: var(--navy);
+    text-wrap: balance;
+  }
+  .meta { font-size: 14px; color: var(--muted); margin: 0; }
+
+  .lead { margin: 24px 0 0; }
+
+  nav.toc { margin: 24px 0 0; padding: 16px 20px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; }
+  nav.toc p { margin: 0 0 6px; font-size: 13px; color: var(--muted); }
+  nav.toc ul { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 4px 18px; }
+  nav.toc a { font-size: 14px; color: var(--navy); text-decoration: none; border-bottom: 1px solid var(--line); }
+  nav.toc a:hover, nav.toc a:focus-visible { border-bottom-color: var(--accent); }
+
+  section { margin-top: 44px; scroll-margin-top: 16px; }
+  h2 {
+    font-family: var(--font-display);
+    font-size: 21px;
+    line-height: 1.5;
+    margin: 0 0 12px;
+    color: var(--navy);
+  }
+  p { margin: 0 0 14px; }
+  ul.plain { margin: 0 0 14px; padding-left: 1.3em; }
+  ul.plain li { margin-bottom: 4px; }
+
+  .table-wrap { overflow-x: auto; margin: 0 0 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+  table { border-collapse: collapse; width: 100%; min-width: 520px; font-size: 14.5px; line-height: 1.7; }
+  th, td { text-align: left; vertical-align: top; padding: 10px 14px; border-bottom: 1px solid var(--line); }
+  th { font-weight: 700; color: var(--navy); background: var(--accent-soft); white-space: nowrap; }
+  tr:last-child td { border-bottom: 0; }
+
+  .note { font-size: 14px; color: var(--muted); }
+
+  .delete-box {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--danger);
+    border-radius: 8px;
+    padding: 20px 22px;
+  }
+  .delete-box h3 { font-size: 16px; margin: 18px 0 6px; color: var(--fg); }
+  .delete-box h3:first-of-type { margin-top: 0; }
+  .delete-box ol { margin: 0 0 14px; padding-left: 1.4em; }
+  .delete-box li { margin-bottom: 2px; }
+
+  .mail-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 8px 0 14px; }
+  .mail-addr {
+    font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+    font-size: 15px;
+    background: var(--accent-soft);
+    padding: 6px 12px;
+    border-radius: 6px;
+    user-select: all;
+    overflow-wrap: anywhere;
+  }
+  button.copy {
+    font: inherit; font-size: 14px;
+    padding: 6px 14px;
+    border-radius: 6px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--navy);
+    cursor: pointer;
+  }
+  button.copy:hover { border-color: var(--accent); }
+  button.copy:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }
+  footer p { margin: 0 0 4px; }
+
+  .back { display: inline-block; margin: 0 0 18px; font-size: 14px; color: var(--muted); text-decoration: none; border-bottom: 1px solid var(--line); }
+  .back:hover, .back:focus-visible { color: var(--navy); border-bottom-color: var(--accent); }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <a class="back" href="../index.html">&larr; TIGALO STUDIO</a>
+    <p class="eyebrow">TIGALO STUDIO</p>
+    <h1>「Labels &amp; Go」プライバシーポリシー</h1>
+    <p class="meta">制定日 2026年12月13日 ／ 最終更新日 2026年12月13日</p>
+  </header>
+
+  <p class="lead">
+    Tigalo Studio(以下「当方」)は、Androidアプリ「Labels &amp; Go」(以下「本アプリ」)で取り扱うユーザーの情報について、以下のとおり定めます。
+  </p>
+
+  <nav class="toc" aria-label="目次">
+    <p>目次</p>
+    <ul>
+      <li><a href="#collect">取得する情報</a></li>
+      <li><a href="#purpose">利用目的</a></li>
+      <li><a href="#third">外部サービスと第三者提供</a></li>
+      <li><a href="#storage">保存場所と期間</a></li>
+      <li><a href="#delete">アカウント・データの削除</a></li>
+      <li><a href="#children">20歳未満の方</a></li>
+      <li><a href="#change">改定</a></li>
+      <li><a href="#contact">お問い合わせ</a></li>
+    </ul>
+  </nav>
+
+  <section id="collect">
+    <h2>取得する情報</h2>
+    <p>本アプリは、利用に必要な次の情報を取得します。</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>情報</th><th>内容</th><th>見られる人</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Googleアカウント情報</td>
+            <td>Googleでサインインする際に提供される、表示名・メールアドレス・プロフィール画像のURL・ユーザーID</td>
+            <td>ご本人のみ</td>
+          </tr>
+          <tr>
+            <td>ラベル写真</td>
+            <td>ユーザーが撮影した、または端末から選んだ写真。保存前に縮小し、写真に含まれる撮影場所などの付加情報は取り除きます</td>
+            <td>ご本人のみ</td>
+          </tr>
+          <tr>
+            <td>ビールの記録</td>
+            <td>ユーザーが入力した評価・香りと味の特徴・飲んだ日・飲んだ場所・メモ・お気に入り</td>
+            <td>ご本人のみ</td>
+          </tr>
+          <tr>
+            <td>ビールの基本情報</td>
+            <td>ユーザーが入力したビール名・ブルワリー名・スタイル・度数・国と、登録したユーザーのID</td>
+            <td>サインインしている利用者(共有のビール一覧として保存)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>ビールの基本情報は、同じビールをまとめて扱うため、利用者共通の一覧に保存します。写真・評価・飲んだ場所・メモは、この一覧には含まれません。ビール名やブルワリー名の欄には、個人を特定できる内容を入力しないでください。</p>
+    <p>端末の位置情報(GPS)と連絡先は取得しません。「飲んだ場所」は、ユーザーが文字で入力した内容だけを保存します。広告の表示と、アクセス解析は行っていません。</p>
+    <p>また、Firebaseの仕組みとして、通信に必要なIPアドレスやアプリのインストール識別子などが、Googleによって技術的に処理される場合があります。</p>
+  </section>
+
+  <section id="purpose">
+    <h2>利用目的</h2>
+    <ul class="plain">
+      <li>サインインしたユーザーを識別し、ユーザー本人の記録と写真を表示・保存するため</li>
+      <li>機種変更などで同じGoogleアカウントにサインインしたときに、データを引き継ぐため</li>
+      <li>同じビールの記録をまとめて扱うため(ビールの基本情報のみ)</li>
+    </ul>
+    <p>上記以外の目的では利用しません。</p>
+  </section>
+
+  <section id="third">
+    <h2>外部サービスと第三者提供</h2>
+    <p>本アプリは、サインインとデータ保存に、Google LLCが提供する次のサービスを利用しています。</p>
+    <ul class="plain">
+      <li>Firebase Authentication(Googleアカウントでのサインイン)</li>
+      <li>Cloud Firestore(記録の保存)</li>
+      <li>Cloud Storage for Firebase(ラベル写真の保存)</li>
+    </ul>
+    <p>これらのサービスのサーバーは日本国外にある場合があります(ラベル写真は米国のサーバーに保存します)。取得した情報は、これらのサービスによる処理と、上の表に記載したビールの基本情報の共有を除き、第三者に販売・提供しません。ただし、法令に基づく開示請求があった場合は、法令の定めに従って対応することがあります。</p>
+    <p class="note">Googleによる情報の取り扱いは、Googleのプライバシーポリシー、およびFirebaseのプライバシーとセキュリティに関する情報に従います。</p>
+  </section>
+
+  <section id="storage">
+    <h2>保存場所と期間</h2>
+    <p>写真と記録は、ユーザーが削除するまで、ユーザー本人のみが読み書きできる形で保存されます。記録を1件ずつ削除すると、その写真も削除されます。表示を速くするため、写真と記録の写しを端末内にも保存します。端末内の写真の写しは、サインアウトすると消えます。通信は暗号化されています。</p>
+  </section>
+
+  <section id="delete">
+    <h2>アカウント・データの削除</h2>
+    <div class="delete-box">
+      <h3>アプリ内から削除する(推奨)</h3>
+      <ol>
+        <li>アプリ右下の人のマークから「プロフィール」を開く</li>
+        <li>「アカウントを削除」をタップする</li>
+        <li>確認画面で「すべて削除する」を選び、Googleアカウントで本人確認をする</li>
+      </ol>
+      <p>削除すると、すべての写真と記録、サインイン用のアカウントがサーバーから削除されます。共有のビール一覧に登録したビールの基本情報は残りますが、登録したユーザーのIDは取り除かれ、誰が登録したかはわからなくなります。この操作は元に戻せません。</p>
+
+      <h3>アプリを使えない場合の削除依頼</h3>
+      <p>アプリをすでにアンインストールしている場合などは、次のメールアドレスに削除を依頼してください。サインインに使っていたGoogleアカウントのメールアドレスから、件名を「Labels &amp; Go アカウント削除依頼」として送信してください。本人確認のうえ、原則として14日以内に、サーバー上のデータを削除します。</p>
+      <div class="mail-row">
+        <span class="mail-addr" id="mailAddr">tingtangman@gmail.com</span>
+        <button class="copy" id="copyBtn" type="button">コピー</button>
+      </div>
+      <p class="note" style="margin:0">削除後、Googleのシステム上のバックアップなどから完全に消えるまで、一定の期間を要する場合があります。</p>
+    </div>
+  </section>
+
+  <section id="children">
+    <h2>20歳未満の方</h2>
+    <p>本アプリはお酒に関するアプリのため、20歳未満の方を対象としていません。20歳未満の方は、利用しないでください。</p>
+  </section>
+
+  <section id="change">
+    <h2>改定</h2>
+    <p>本ポリシーの内容は、必要に応じて改定することがあります。重要な変更がある場合は、このページで告知します。改定後の内容は、このページに掲載した時点で効力を生じます。</p>
+  </section>
+
+  <section id="contact">
+    <h2>お問い合わせ</h2>
+    <p>本ポリシーや個人情報の取り扱いに関するお問い合わせは、次の窓口までお願いします。</p>
+    <p style="margin:0">Tigalo Studio<br>メール: tingtangman@gmail.com</p>
+  </section>
+
+  <footer>
+    <p>© Tigalo Studio</p>
+  </footer>
+</main>
+
+<script>
+  (function () {
+    var btn = document.getElementById('copyBtn');
+    var addr = document.getElementById('mailAddr');
+    if (!btn || !addr) return;
+    function selectAddr() {
+      try {
+        var range = document.createRange();
+        range.selectNodeContents(addr);
+        var sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(range);
+      } catch (e) {}
+    }
+    btn.addEventListener('click', function () {
+      var text = addr.textContent.trim();
+      var done = function () { btn.textContent = 'コピーしました'; setTimeout(function () { btn.textContent = 'コピー'; }, 2000); };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, function () { selectAddr(); btn.textContent = '選択しました'; });
+      } else {
+        selectAddr();
+        btn.textContent = '選択しました';
+      }
+    });
+  })();
+</script>
+</body>
+</html>
